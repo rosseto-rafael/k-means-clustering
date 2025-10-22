@@ -1,0 +1,264 @@
+================================================================================
+                    MAPA DO PROJETO K-MEANS DIDATICO
+================================================================================
+
+                            [COMECE AQUI]
+                                  |
+                          QUICKSTART.md
+                     (5 min - Setup rapido)
+                                  |
+                    +-------------+-------------+
+                    |                           |
+              [APRENDER]                   [PRATICAR]
+                    |                           |
+         teoria_kmeans.md               exemplo_simples.py
+        (30 min - Teoria)              (Execute primeiro!)
+                    |                           |
+                    |                           v
+                    |                   comparacao_k.py
+                    |              (Compare diferentes K)
+                    |                           |
+                    |                           v
+                    |              exemplo_dados_proprios.py
+                    |              (Use seus proprios dados)
+                    |                           |
+                    +-------------+-------------+
+                                  |
+                                  v
+                       visualizacao_algoritmo.py
+                      (Visualizacoes didaticas)
+
+
+================================================================================
+                        ESTRUTURA DOS ARQUIVOS
+================================================================================
+
+k-means/
+│
+├── 📖 DOCUMENTACAO
+│   ├── README.md              # Documentacao completa do projeto
+│   ├── QUICKSTART.md          # Guia de inicio rapido (COMECE AQUI)
+│   ├── INDICE.md              # Indice de todos os recursos
+│   ├── teoria_kmeans.md       # Explicacao teorica detalhada
+│   └── MAPA_PROJETO.txt       # Este arquivo
+│
+├── 🔧 CODIGO PRINCIPAL
+│   └── kmeans.py              # Implementacao completa do K-Means
+│       ├── Classe KMeans
+│       ├── Funcao find_optimal_k()
+│       ├── Funcao generate_sample_data()
+│       └── Demo completa (executavel)
+│
+├── 📝 EXEMPLOS PRATICOS
+│   ├── exemplo_simples.py              # [NIVEL 1] Basico
+│   ├── comparacao_k.py                 # [NIVEL 2] Intermediario
+│   ├── exemplo_dados_proprios.py       # [NIVEL 3] Avancado
+│   └── visualizacao_algoritmo.py       # [VISUAL] Didatico
+│
+└── ⚙️ CONFIGURACAO
+    └── requirements.txt        # Dependencias: numpy, matplotlib
+
+
+================================================================================
+                    RELACIONAMENTO ENTRE ARQUIVOS
+================================================================================
+
+kmeans.py (Implementacao)
+    ^
+    |
+    +--- importado por ---> exemplo_simples.py
+    |                       comparacao_k.py
+    |                       exemplo_dados_proprios.py
+    |                       visualizacao_algoritmo.py
+    |
+    +--- documentado em --> README.md
+                           teoria_kmeans.md
+                           QUICKSTART.md
+
+
+================================================================================
+                        FLUXO DE APRENDIZADO
+================================================================================
+
+INICIANTE (1-2 horas)
+─────────────────────
+1. QUICKSTART.md                    [Ler 5 min]
+2. pip install -r requirements.txt  [Instalar]
+3. python exemplo_simples.py        [Executar 10 min]
+4. Ler codigo de exemplo_simples.py [Entender 15 min]
+5. python visualizacao_algoritmo.py [Ver 10 min]
+
+
+INTERMEDIARIO (2-4 horas)
+──────────────────────────
+1. teoria_kmeans.md                 [Ler 30 min]
+2. Ler codigo de kmeans.py          [Estudar 60 min]
+3. python comparacao_k.py           [Executar 15 min]
+4. python exemplo_dados_proprios.py [Executar 30 min]
+5. Experimentar com proprios dados  [Praticar 60 min]
+
+
+AVANCADO (4+ horas)
+───────────────────
+1. Estudar implementacao completa em kmeans.py
+2. Modificar parametros e algoritmo
+3. Implementar melhorias (K-Means++, Mini-Batch)
+4. Aplicar em projetos reais
+5. Comparar com outras bibliotecas (sklearn)
+
+
+================================================================================
+                    DECISAO RAPIDA: QUAL ARQUIVO?
+================================================================================
+
+Pergunta                          | Resposta
+──────────────────────────────────┼────────────────────────────────────────
+"Nunca usei K-Means"              | QUICKSTART.md → exemplo_simples.py
+"Quero entender a teoria"         | teoria_kmeans.md
+"Como usar com meus dados?"       | exemplo_dados_proprios.py
+"Como escolher o K certo?"        | comparacao_k.py
+"Quero ver o algoritmo funcionar" | visualizacao_algoritmo.py
+"Preciso da implementacao"        | kmeans.py
+"Referencia completa"             | README.md
+"Ver tudo disponivel"             | INDICE.md
+
+
+================================================================================
+                        DEPENDENCIAS
+================================================================================
+
+requirements.txt
+    |
+    +-- numpy (>=1.21.0)         # Operacoes numericas
+    +-- matplotlib (>=3.4.0)     # Visualizacoes
+
+
+================================================================================
+                    ORDEM DE EXECUCAO SUGERIDA
+================================================================================
+
+Para aprender passo a passo, execute nesta ordem:
+
+1. python exemplo_simples.py
+   └─> Entenda o basico
+
+2. python visualizacao_algoritmo.py
+   └─> Veja como funciona
+
+3. python comparacao_k.py
+   └─> Entenda a escolha de K
+
+4. python exemplo_dados_proprios.py
+   └─> Aplique aos seus dados
+
+5. python kmeans.py
+   └─> Demo completa com tudo
+
+
+================================================================================
+                        TAMANHO DOS ARQUIVOS
+================================================================================
+
+Arquivo                         | Linhas | Complexidade | Tempo Leitura
+────────────────────────────────┼────────┼──────────────┼──────────────
+kmeans.py                       |   ~650 | Alta         | 60 min
+exemplo_simples.py              |    ~80 | Baixa        | 10 min
+comparacao_k.py                 |   ~150 | Media        | 20 min
+exemplo_dados_proprios.py       |   ~280 | Media        | 30 min
+visualizacao_algoritmo.py       |   ~270 | Media        | 20 min
+teoria_kmeans.md                |   ~450 | Alta         | 30 min
+README.md                       |   ~220 | Media        | 15 min
+QUICKSTART.md                   |   ~140 | Baixa        | 5 min
+
+
+================================================================================
+                    PRINCIPAIS COMPONENTES
+================================================================================
+
+CLASSE KMeans (kmeans.py)
+│
+├── __init__(k, max_iterations, tolerance)
+├── fit(X)                              # Treinar modelo
+├── predict(X)                          # Predizer clusters
+├── plot_clusters(X)                    # Visualizar resultado
+├── plot_evolution(X)                   # Ver evolucao
+├── calculate_inertia(X)                # Calcular qualidade
+│
+└── Metodos Privados
+    ├── _initialize_centroids()
+    ├── _calculate_distances()
+    ├── _assign_clusters()
+    └── _update_centroids()
+
+
+FUNCOES AUXILIARES (kmeans.py)
+│
+├── find_optimal_k()                    # Metodo do cotovelo
+├── plot_elbow_curve()                  # Plotar curva
+└── generate_sample_data()              # Gerar dados teste
+
+
+================================================================================
+                        RECURSOS POR OBJETIVO
+================================================================================
+
+OBJETIVO: Aprender Teoria
+    → teoria_kmeans.md
+    → README.md (secao "Como Funciona")
+    → Codigo comentado em kmeans.py
+
+OBJETIVO: Ver Funcionar Rapido
+    → exemplo_simples.py
+    → QUICKSTART.md
+
+OBJETIVO: Usar em Projeto Real
+    → exemplo_dados_proprios.py
+    → README.md (secao "Uso Basico")
+
+OBJETIVO: Entender Implementacao
+    → kmeans.py (ler codigo)
+    → visualizacao_algoritmo.py
+
+OBJETIVO: Experimentar e Comparar
+    → comparacao_k.py
+    → python kmeans.py
+
+
+================================================================================
+                        SUPORTE E AJUDA
+================================================================================
+
+Problema                         | Solucao
+─────────────────────────────────┼────────────────────────────────────────
+"Erro ao importar numpy"         | pip install numpy matplotlib
+"Como normalizar dados?"         | Ver exemplo_dados_proprios.py
+"Qual K usar?"                   | Ver comparacao_k.py
+"Clusters estranhos"             | Normalize os dados!
+"Nao entendo o codigo"           | Comece com exemplo_simples.py
+"Quero entender matematica"      | Leia teoria_kmeans.md
+"Preciso de referencia rapida"   | QUICKSTART.md
+
+
+================================================================================
+                        RESUMO EXECUTIVO
+================================================================================
+
+ARQUIVOS: 10 (5 Python, 5 Documentacao)
+LINHAS DE CODIGO: ~1,400+
+DOCUMENTACAO: ~1,000+ linhas
+
+RECURSOS:
+  ✓ Implementacao completa do K-Means do zero
+  ✓ 4 exemplos praticos executaveis
+  ✓ Visualizacoes didaticas
+  ✓ Teoria matematica completa
+  ✓ Guias de uso pratico
+  ✓ Documentacao extensiva
+
+NIVEL: Iniciante a Avancado
+TEMPO: 1-8 horas (dependendo do nivel)
+
+================================================================================
+                        BOA SORTE! 🚀
+================================================================================
+
